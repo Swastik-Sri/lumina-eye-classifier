@@ -80,7 +80,8 @@ mislabeling in the source dataset.
 
 The model's median confidence on clean normal images was 2.3%,
 indicating strong class separation despite label noise.
-
+![Distribution](assets/distribution.png)
+![False Positives](assets/false_positives.png)
 ---
 
 ## Installation
