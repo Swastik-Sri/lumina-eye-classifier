@@ -1,0 +1,31 @@
+{
+  "threshold": 0.20,
+  "img_size": 128,
+  "classes": {
+    "0": "Normal",
+    "1": "Eye Disease"
+  },
+  "metrics": {
+    "accuracy": 90.2,
+    "recall": 97.3,
+    "precision": 90.3,
+    "f1": 93.7,
+    "false_negatives": 17,
+    "false_positives": 66,
+    "val_samples": 845
+  },
+  "training": {
+    "architecture": "MobileNetV3-Small",
+    "pretrained": "ImageNet",
+    "frozen_layers": "features[:-3]",
+    "epochs": 15,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "scheduler": "CosineAnnealingLR",
+    "img_size": 128,
+    "dataset": "Eye Diseases Classification (Kaggle: gunavenkatdoddi)",
+    "train_samples": 3372,
+    "export_format": "TorchScript"
+  },
+  "threshold_note": "Threshold set at 0.20 to optimise recall for clinical screening. At this threshold the model catches 97.3% of disease cases (FN=17 vs FN=38 at default 0.50). False positive rate increases to 66 but these result only in unnecessary referrals, not missed diagnoses."
+}
